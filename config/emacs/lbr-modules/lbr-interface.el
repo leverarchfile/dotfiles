@@ -72,6 +72,14 @@
          doom-modeline-mu4e nil
          doom-modeline-icon nil))
 
+;; Workaround for a doom-modeline bug (commit 20d2f04, 2026-11-17): the
+;; selection cache stores Evil's visual markers and compares them with
+;; themselves, so the count never updates. Pass plain positions instead.
+(with-eval-after-load 'doom-modeline
+  (define-advice doom-modeline--selection-stats
+      (:around (fn beg end want-words) lbr/positions-not-markers)
+    (funcall fn (+ 0 beg) (+ 0 end) want-words)))
+
 (use-package rainbow-mode
   :init
   (setq rainbow-ansi-colors nil)
