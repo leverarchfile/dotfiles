@@ -15,6 +15,8 @@ alias tr="trash"
 alias trr="trash restore"
 alias tu="trash restore -r 0" # restore last trashed item
 
+alias fj="fj --host http://git.leverarchfile.org"
+
 alias ga="cd ~/archive"
 alias gb="cd ~/dotfiles/local/bin"
 alias gc="cd ~/.config"
