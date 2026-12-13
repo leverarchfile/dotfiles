@@ -72,3 +72,17 @@ vim.api.nvim_create_autocmd("ColorScheme", {
     vim.api.nvim_set_hl(0, "@markup.raw.markdown_inline", hl)
   end,
 })
+
+-- block cursor in Neovim theme's colour
+vim.opt.guicursor = "a:block-Cursor,i-ci-ve:ver25-Cursor"
+
+-- terminal margin matches Neovim theme (when Neovim is open)
+vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme", "VimResume" }, {
+  callback = function()
+    local bg = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
+    if bg then vim.api.nvim_ui_send(("\027]11;#%06x\027\\"):format(bg)) end
+  end,
+})
+vim.api.nvim_create_autocmd({ "VimLeavePre", "VimSuspend" }, {
+  callback = function() vim.api.nvim_ui_send("\027]111\027\\") end,
+})

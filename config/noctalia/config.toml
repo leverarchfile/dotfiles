@@ -29,7 +29,10 @@ enabled = true
 enabled = false
 
 [hooks]
-colors_changed = "systemctl --user restart xdg-desktop-portal-gtk"
+colors_changed = [
+  "systemctl --user restart xdg-desktop-portal-gtk",
+  "sed -i '/^cursor=/d' ~/.config/foot/themes/noctalia",
+]
 
 [lockscreen]
 enabled = false
