@@ -3,14 +3,16 @@ output-filename = "~/pictures/screenshots/annotated_%y%m%d_%H-%M-%S.png"
 copy-command = "wl-copy"
 initial-tool = "brush"
 default-hide-toolbars = false
-default-fill-shapes = false
 early-exit = false
 resize = { mode = "smart" }
 annotation-size-factor = 1
-corner-roundness = 0
 actions-on-enter = ["save-to-clipboard", "save-to-file", "exit"]
 actions-on-escape = ["exit"]
 disable-notifications = false
+
+[style]
+corner-radius = 0
+fill = false
 
 [font]
 family = "sans-serif"
